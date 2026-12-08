@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 flex items-start justify-center pt-16 px-4">
+
+    <div class="w-full max-w-md">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-extrabold text-indigo-700 tracking-tight">My Todo List</h1>
+        <p class="text-gray-500 mt-1 text-sm">Stay organised, get things done.</p>
+      </div>
+
+      <!-- Input -->
+      <div class="flex gap-2 mb-6">
+        <input
+          id="todo-input"
+          type="text"
+          placeholder="Add a new task…"
+          class="flex-1 px-4 py-3 rounded-xl border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 text-gray-700 bg-white"
+        />
+        <button
+          id="add-btn"
+          class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold rounded-xl shadow transition-all duration-150"
+        >
+          Add
+        </button>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="flex gap-1 mb-4 bg-white rounded-xl p-1 shadow-sm border border-gray-200">
+        <button data-filter="all"       class="filter-btn flex-1 py-2 text-sm font-medium rounded-lg transition-all duration-150 bg-indigo-600 text-white">All</button>
+        <button data-filter="active"    class="filter-btn flex-1 py-2 text-sm font-medium rounded-lg transition-all duration-150 text-gray-500 hover:bg-gray-100">Active</button>
+        <button data-filter="completed" class="filter-btn flex-1 py-2 text-sm font-medium rounded-lg transition-all duration-150 text-gray-500 hover:bg-gray-100">Completed</button>
+      </div>
+
+      <!-- Todo list -->
+      <ul id="todo-list" class="space-y-2"></ul>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="hidden text-center py-12 text-gray-400">
+        <svg class="mx-auto mb-3 w-12 h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        <p class="text-sm">No tasks here yet!</p>
+      </div>
+
+      <!-- Footer -->
+      <div id="footer" class="hidden mt-5 flex items-center justify-between text-xs text-gray-400 px-1">
+        <span id="items-left"></span>
+        <button
+          id="clear-completed"
+          class="hover:text-red-500 transition-colors duration-150 font-medium"
+        >
+          Clear completed
+        </button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
